@@ -1,0 +1,14 @@
+# 1. बेस सिस्टम जो विंडोज चला सके
+FROM debian:latest
+
+# 2. ज़रूरी सॉफ्टवेयर (QEMU) इंस्टॉल करना
+RUN apt-get update && apt-get install -y qemu-system-x86 curl
+
+# 3. विंडोज 11 की असली फाइल को सीधे लिंक से खींचना (आपका डेटा नहीं लगेगा)
+# यहाँ हम सीधा ISO लिंक डाल रहे हैं
+RUN curl -L -o /win11.iso https://archive.org/download/tiny-11-NTdev/tiny11%20b1.iso
+
+# 4. विंडोज को बूट (Start) करने का कमांड
+# यह सीधे पोर्ट 10000 पर विंडोज को लाइव कर देगा
+CMD qemu-system-x86_64 -m 4G -cdrom /win11.iso -vnc :0,websocket=10000
+
